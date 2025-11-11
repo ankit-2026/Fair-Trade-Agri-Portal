@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Farmer Dashboard</h2>
+<a href="/farmers/add/" class="btn btn-primary mb-3">Add Crop</a>
+<table class="table table-bordered">
+  <thead><tr><th>Crop Name</th><th>Quantity (kg)</th><th>Expected Price (₹)</th><th>Date Added</th></tr></thead>
+  <tbody>
+    {% for crop in crops %}
+    <tr><td>{{ crop.name }}</td><td>{{ crop.quantity }}</td><td>{{ crop.expected_price }}</td><td>{{ crop.date_added }}</td></tr>
+    {% empty %}<tr><td colspan="4">No crops added yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+<h3 class="mt-4">Offers Received</h3>
+{% endblock %}

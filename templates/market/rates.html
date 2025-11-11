@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Current Market Rates</h2>
+<table class="table table-striped">
+  <thead><tr><th>Crop</th><th>Average Market Price (₹)</th><th>Last Updated</th></tr></thead>
+  <tbody>
+    {% for rate in rates %}
+    <tr><td>{{ rate.crop_name }}</td><td>{{ rate.average_price }}</td><td>{{ rate.last_updated }}</td></tr>
+    {% empty %}<tr><td colspan="3">No market data available.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

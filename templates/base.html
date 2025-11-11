@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fair Trade Agri Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="/">🌾 FairTrade Agri</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+
+          {% if user.is_authenticated and user.role == 'farmer' %}
+          <li class="nav-item"><a class="nav-link" href="/farmers/dashboard/">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/farmers/add/">Add Crop</a></li>
+          {% elif user.is_authenticated and user.role == 'buyer' %}
+          <li class="nav-item"><a class="nav-link" href="/buyers/browse/">Browse Crops</a></li>
+          {% endif %}
+
+          <li class="nav-item"><a class="nav-link" href="/market/rates/">Market Rates</a></li>
+        </ul>
+
+        <ul class="navbar-nav">
+          {% if user.is_authenticated %}
+            <li class="nav-item"><span class="navbar-text text-white me-2">Hello, {{ user.username|capfirst }} ({{ user.role|capfirst }})</span></li>
+            <li class="nav-item"><a class="btn btn-outline-light btn-sm" href="/accounts/logout/">Logout</a></li>
+          {% else %}
+            <li class="nav-item"><a class="btn btn-outline-light btn-sm me-2" href="/accounts/login/">Login</a></li>
+            <li class="nav-item"><a class="btn btn-warning btn-sm" href="/accounts/signup/">Sign Up</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    {% if messages %}
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer class="bg-light text-center py-3 mt-4 border-top">
+    <p class="mb-0">© 2025 Fair Trade Agri Portal | Empowering Farmers with Fair Market Access</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
